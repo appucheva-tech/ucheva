@@ -180,8 +180,7 @@ exports.parentDashboard = async (req, res, next) => {
             : 0;
 
         const parentName =
-            student.parentGuardiansName ||
-            `${student.parentFirstName || ''} ${student.parentLastName || ''}`.trim();
+            `${student.parentGuardiansFirstName || ''} ${student.parentGuardiansLastName || ''}`.trim();
 
         // FIX 3: pull currentTerm from student record, fall back to 'First Term'
         const currentTerm = student.currentTerm || 'First Term';
@@ -200,11 +199,10 @@ exports.parentDashboard = async (req, res, next) => {
             greeting: `Good Day, ${parentName}`,
             parent: {
                 name:        parentName,
-                firstName:   student.parentFirstName,
-                lastName:    student.parentLastName,
+                firstName:   student.parentGuardiansFirstName,
+                lastName:    student.parentGuardiansLastName,
                 email:       student.parentGuardiansEmail,
-                // FIX 2: use parent's phone field, not student's
-                phoneNumber: student.parentGuardiansPhone,
+                phoneNumber: student.phoneNumber,
                 address:     student.parentGuardiansAddress,
                 profileUrl:  student.parentProfileUrl
             },
