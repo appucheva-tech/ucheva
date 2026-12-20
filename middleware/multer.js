@@ -3,7 +3,7 @@ const multer = require('multer')
 const storage = multer.diskStorage({
     destination: (req, file , cb)=>{
 const path = require("path");
-console.log(path)
+// console.log(path)
 cb(null, path.join(process.cwd(), "assets"));    },
 
    filename: (req, file , cb)=>{
@@ -15,6 +15,7 @@ cb(null, path.join(process.cwd(), "assets"));    },
 });
 
 const fileFilter = (req, file, cb)=>{
+    // console.log('mimetype:', file.mimetype, 'originalname:', file.originalname);
 
     if(file.mimetype.startsWith('image/')){
         cb(null, true)
