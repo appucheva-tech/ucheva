@@ -308,7 +308,7 @@ exports.classTeacherDashboard = async (req, res, next) => {
         };
 
         const myClass = {
-            myClass:         classNames,           
+            myClass:         classNames,          
             totalStudents,
             totalFemale:     femaleStudents,
             totalMale:       maleStudents,
