@@ -980,6 +980,11 @@ exports.getAdminName= async (req, res, next) =>{
         const {id} =req.user
         const users = await adminModel.findById(id)
         const adminName = users ? await adminModel.find({ firstName: users.firstName }) : []
+
+        return res.status(200).json({
+            message: "admin name retrieved successfully",
+            adminName
+        })
     } catch (error) {
         next(error)
     }
